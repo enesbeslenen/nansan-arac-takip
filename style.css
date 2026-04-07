@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+        
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    margin: 0;
+    display: flex;
+    height: 100vh;
+}
+
+aside {
+    width: 250px;
+    background-color: white;
+    border-right: 1px solid #eee;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+/* --- NANSAN ORİJİNAL LOGO TASARIMI (CSS İLE) --- */
+.logo-container {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px 5px;
+    background: transparent; /* Arka planı temizledik */
+}
+.brand-name {
+    font-size: 34px;
+    font-weight: 900;
+    font-style: italic; /* Logodaki o eğikliği verir */
+    letter-spacing: 0px;
+    font-family: 'Arial Black', Impact, sans-serif; /* Kalın ve dolgun font */
+}
+.nan-renk {
+    color: #009639; /* Logodaki Nansan Yeşili */
+}
+.san-renk {
+    color: #1a1a1a; /* Logodaki Siyah */
+}
+.brand-sub {
+    font-size: 15px;
+    color: #000000;
+    font-weight: 500;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+}
+.sidebar-divider {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 20px 0;
+}
+.menu-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #9ca3af;
+    margin-bottom: 10px;
+    padding-left: 15px;
+    letter-spacing: 1px;
+}
+.menu-item {
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #6b7280;
+    transition: all 0.3s;
+}
+.menu-item.active { background-color: #3b82f6; color: white; }
+.menu-item:hover:not(.active) { background-color: #f3f4f6; }
+
+main { flex: 1; padding: 30px 40px; overflow-y: auto; }
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+.search-container input {
+    padding: 12px 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    width: 250px;
+    outline: none;
+    font-family: inherit;
+}
+.sort-select {
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-family: inherit;
+    outline: none;
+    color: #4b5563;
+}
+.add-button {
+    background-color: #3b82f6; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 500; cursor: pointer; font-family: inherit;
+}
+.add-button:hover { background-color: #2563eb; }
+
+.table-container { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { color: #6b7280; font-weight: 500; font-size: 14px; padding-bottom: 15px; border-bottom: 1px solid #e5e7eb; }
+td { padding: 15px 0; border-bottom: 1px solid #f3f4f6; font-size: 14px; color: #1f2937; }
+tr:last-child td { border-bottom: none; }
+
+.vehicle-info { display: flex; flex-direction: column; }
+.vehicle-brand { font-weight: 600; }
+.vehicle-category { font-size: 12px; color: #6b7280; }
+.plate { font-weight: 600; letter-spacing: 1px; color: #111827; }
+
+.status { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-block; }
+.status-safe { background-color: #dcfce7; color: #166534; } 
+.status-yellow { background-color: #fef08a; color: #854d0e; } 
+.status-red { background-color: #fee2e2; color: #991b1b; } 
+.status-expired { background-color: #1f2937; color: white; } 
+
+/* İşlem Butonları */
+.action-buttons { display: flex; gap: 8px; }
+.delete-btn { background-color: #fee2e2; color: #991b1b; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.delete-btn:hover { background-color: #fca5a5; }
+.edit-btn { background-color: #e0f2fe; color: #0369a1; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.edit-btn:hover { background-color: #bae6fd; }
+
+/* Modal (Açılır Pencere) */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none; justify-content: center; align-items: center; z-index: 1000;
+}
+.modal-content { background: white; width: 450px; border-radius: 12px; padding: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modal-header h3 { margin: 0; color: #1f2937; }
+.close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: #6b7280; }
+.input-group { margin-bottom: 15px; }
+.input-group label { display: block; margin-bottom: 5px; font-size: 13px; color: #4b5563; font-weight: 600; }
+.input-group input, .input-group select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font-family: inherit; }
+.save-btn { width: 100%; padding: 12px; background-color: #10b981; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 10px; font-size: 15px; }
+.save-btn:hover { background-color: #059669; }
+
+/* --- RESPONSIVE (MOBİL VE KÜÇÜK EKRAN) AYARLARI --- */
+
+@media (max-width: 900px) {
+/* Yan yana olan düzeni alt alta çevirir */
+body {
+    flex-direction: column;
+    height: auto;
+}
+
+/* Sol menüyü ekranın üstüne tam genişlikte yayar */
+aside {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #eee;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.sidebar-divider {
+    display: none; /* Mobilde kalabalık yapmasın diye çizgiyi gizledik */
+}
+
+/* Ana içeriğin kenar boşluklarını daraltır */
+main {
+    padding: 15px;
+}
+
+/* Üst menüdeki arama, sıralama ve butonları alt alta dizer */
+.top-bar {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.search-container input, 
+.sort-select, 
+.add-button {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* HAYAT KURTARAN KOD: Tablo ekrana sığmazsa sıkışmak yerine sağa-sola kaydırılabilir olur */
+.table-container {
+    overflow-x: auto;
+}
+
+/* Açılır pencerenin (Modal) mobilde dışarı taşmasını engeller */
+.modal-content {
+    width: 95%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+}
