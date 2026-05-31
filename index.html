@@ -9,23 +9,42 @@
 </head>
 <body>
 
-    <aside>
-        <div class="logo-container">
-            <div class="brand-name">
-                <span class="nan-renk">NAN</span><span class="san-renk">San</span>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-container">
+                <div class="brand-name">
+                    <span class="nan-renk">NAN</span><span class="san-renk">San</span>
+                </div>
+                <div class="brand-sub">Sulama Sistemleri</div>
             </div>
-            <div class="brand-sub">Sulama Sistemleri</div>
+            <button class="sidebar-close" id="sidebarClose" aria-label="Menüyü kapat">&times;</button>
         </div>
         <hr class="sidebar-divider">
-        <div class="menu-title">FİLO YÖNETİMİ</div>
-        <div class="menu-item active">Araç Listesi</div>
-        <div class="menu-item">Muayene Raporları</div>
-        <div class="menu-title" style="margin-top: 30px;">ŞİRKET İÇİ</div>
-        <div class="menu-item">Depo & Stok Yönetimi</div>
-        <div class="menu-item">Müşteri Kayıtları</div>
+        <nav class="sidebar-nav">
+            <div class="menu-title">FİLO YÖNETİMİ</div>
+            <div class="menu-item active">Araç Listesi</div>
+            <div class="menu-item">Muayene Raporları</div>
+            <div class="menu-title menu-title-spaced">ŞİRKET İÇİ</div>
+            <div class="menu-item">Depo & Stok Yönetimi</div>
+            <div class="menu-item">Müşteri Kayıtları</div>
+        </nav>
     </aside>
 
-    <main>
+    <div class="app-shell">
+        <header class="mobile-header">
+            <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="mobile-brand">
+                <span class="nan-renk">NAN</span><span class="san-renk">San</span>
+            </div>
+        </header>
+
+        <main>
         <div class="top-bar">
             <div class="search-container">
                 <input type="text" id="aramaKutusu" placeholder="Plaka veya marka ara...">
@@ -39,7 +58,7 @@
             <button class="add-button" id="yeniEkleBtn">+ Yeni Araç Ekle</button>
         </div>
 
-        <h2 style="margin-top: 0; color: #111827;">Araç Durum Paneli</h2>
+        <h2 class="page-title">Araç Durum Paneli</h2>
 
         <div class="table-container">
             <table>
@@ -57,7 +76,8 @@
                 <tbody id="tabloGövdesi"></tbody>
             </table>
         </div>
-    </main>
+        </main>
+    </div>
 
     <div id="aracModal" class="modal-overlay">
         <div class="modal-content">
@@ -81,7 +101,7 @@
                 </div>
                 <div class="input-group">
                     <label>Plaka</label>
-                    <input type="text" id="plaka" placeholder="34 ABC 123" style="text-transform: uppercase;">
+                    <input type="text" id="plaka" class="input-uppercase" placeholder="34 ABC 123">
                 </div>
                 <div class="input-group">
                     <label>Sigorta Bitiş Tarihi</label>
